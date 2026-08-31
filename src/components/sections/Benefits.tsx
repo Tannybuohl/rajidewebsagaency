@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { staggerContainer, staggerItem } from "@/lib/animations";
-import { TiltCard } from "@/components/ui";
 
 interface Benefit {
   id: string;
@@ -143,28 +142,23 @@ const benefits: Benefit[] = [
 function BenefitCard({ benefit }: { benefit: Benefit }) {
   return (
     <motion.div variants={staggerItem} className="group h-full">
-      <TiltCard className="h-full" tiltAmount={8} glareEnabled>
-        <div className="relative h-full cursor-pointer rounded-2xl bg-zinc-900/80 p-6 transition-all duration-300 hover:bg-yellow-400 hover:shadow-[0_0_40px_-10px_rgba(250,204,21,0.4)] md:p-8">
-          {/* Icon with animation */}
-          <motion.div
-            whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
-            transition={{ duration: 0.5 }}
-            className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-zinc-800 text-white transition-colors duration-300 group-hover:bg-zinc-900 group-hover:text-yellow-400"
-          >
-            {benefit.icon}
-          </motion.div>
+      <div className="relative h-full cursor-pointer rounded-2xl bg-zinc-900/80 p-6 transition-all duration-300 hover:bg-yellow-400 hover:shadow-[0_0_40px_-10px_rgba(250,204,21,0.4)] md:p-8">
+        <motion.div
+          whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+          transition={{ duration: 0.5 }}
+          className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-zinc-800 text-white transition-colors duration-300 group-hover:bg-zinc-900 group-hover:text-yellow-400"
+        >
+          {benefit.icon}
+        </motion.div>
 
-          {/* Title */}
-          <h3 className="mb-3 text-xl font-bold text-white transition-colors duration-300 group-hover:text-zinc-900">
-            {benefit.title}
-          </h3>
+        <h3 className="mb-3 text-xl font-bold text-white transition-colors duration-300 group-hover:text-zinc-900">
+          {benefit.title}
+        </h3>
 
-          {/* Description */}
-          <p className="text-sm leading-relaxed text-zinc-400 transition-colors duration-300 group-hover:text-zinc-700">
-            {benefit.description}
-          </p>
-        </div>
-      </TiltCard>
+        <p className="text-sm leading-relaxed text-zinc-400 transition-colors duration-300 group-hover:text-zinc-700">
+          {benefit.description}
+        </p>
+      </div>
     </motion.div>
   );
 }
@@ -188,14 +182,14 @@ export function Benefits() {
         >
           {/* Badge */}
           <span className="mb-6 inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-6 py-2.5 text-sm font-semibold tracking-wide text-white shadow-lg">
-            Why Choose Me
+            Why Choose Us
           </span>
 
           <h2 className="mb-5 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
             What Sets Us Apart
           </h2>
           <p className="mx-auto max-w-2xl text-base text-zinc-400 md:text-lg">
-            I deliver exceptional results through attention to detail, modern
+            We deliver exceptional results through attention to detail, modern
             technology, and a commitment to your success.
           </p>
         </motion.div>

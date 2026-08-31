@@ -3,9 +3,10 @@
 import { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface CalButtonProps {
-  calLink: string; // Your Cal.com username/event-type, e.g., "john-doe/30min"
+  calLink: string;
   children: React.ReactNode;
   className?: string;
   variant?: "primary" | "secondary" | "navbar";
@@ -21,33 +22,37 @@ export function CalButton({
     (async function () {
       const cal = await getCalApi();
       cal("ui", {
-        theme: "dark",
+        theme: "light",
         styles: {
-          branding: { brandColor: "#facc15" }, // Yellow accent
+          branding: { brandColor: "#0A0A0A" },
         },
         hideEventTypeDetails: false,
       });
     })();
   }, []);
 
-  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-300 cursor-pointer";
-  
   const variantStyles = {
-    primary: "rounded-full bg-yellow-400 px-8 py-4 text-zinc-900 hover:bg-yellow-300 hover:shadow-[0_0_30px_-5px_rgba(250,204,21,0.5)]",
-    secondary: "rounded-full border border-zinc-700 bg-zinc-800/50 px-8 py-4 text-white hover:bg-zinc-700",
-    navbar: "rounded-full bg-yellow-400 px-5 py-2 text-sm text-zinc-900 hover:bg-yellow-300",
+    primary:
+      "rounded-[3px] bg-black px-8 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-white hover:bg-lime hover:text-black",
+    secondary:
+      "rounded-none border-b border-ink bg-transparent px-0 py-2 text-sm font-semibold uppercase tracking-[0.14em] text-ink hover:text-mute",
+    navbar:
+      "rounded-[3px] bg-black px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-lime hover:text-black",
   };
 
   return (
     <motion.button
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ y: -1 }}
       whileTap={{ scale: 0.98 }}
       data-cal-link={calLink}
       data-cal-config='{"layout":"month_view"}'
-      className={`${baseStyles} ${variantStyles[variant]} ${className}`}
+      className={cn(
+        "inline-flex cursor-pointer items-center justify-center gap-2 font-display transition-colors duration-300",
+        variantStyles[variant],
+        className
+      )}
     >
       {children}
     </motion.button>
   );
 }
-

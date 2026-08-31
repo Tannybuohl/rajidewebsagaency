@@ -15,19 +15,18 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "ref"> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100",
+    "bg-black text-white hover:bg-lime hover:text-black",
   secondary:
-    "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700",
+    "bg-transparent text-ink border-b border-ink rounded-none px-0 hover:text-mute",
   outline:
-    "border border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800",
-  ghost:
-    "text-zinc-900 hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-800",
+    "border border-line bg-transparent text-ink hover:border-ink",
+  ghost: "text-ink hover:text-mute",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2 text-base",
-  lg: "px-6 py-3 text-lg",
+  sm: "px-4 py-2 text-xs tracking-[0.12em]",
+  md: "px-6 py-3 text-sm tracking-[0.12em]",
+  lg: "px-8 py-4 text-sm tracking-[0.14em]",
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -47,19 +46,20 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase transition-colors duration-300 focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+          variant !== "secondary" && "rounded-[3px]",
           variantStyles[variant],
           sizeStyles[size],
           className
         )}
         disabled={disabled || isLoading}
-        whileHover={{ scale: 1.02 }}
+        whileHover={{ y: -1 }}
         whileTap={{ scale: 0.98 }}
         {...props}
       >
         {isLoading ? (
           <svg
-            className="mr-2 h-4 w-4 animate-spin"
+            className="h-4 w-4 animate-spin"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -88,4 +88,3 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 Button.displayName = "Button";
 
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize };
-

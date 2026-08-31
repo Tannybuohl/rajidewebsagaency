@@ -15,6 +15,48 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: "16",
+    title: "Selfish Trader",
+    category: "Trading Community",
+    image: "/projects/selfish-trader.jpg?v=3",
+  },
+  {
+    id: "15",
+    title: "Htlpv",
+    category: "Travel / Hospitality",
+    image: "/projects/htlpv.jpg?v=2",
+  },
+  {
+    id: "18",
+    title: "Mark",
+    category: "Food / CPG",
+    image: "/projects/mark.jpg?v=2",
+  },
+  {
+    id: "19",
+    title: "Yogabnv",
+    category: "Wellness / Fitness",
+    image: "/projects/yogabnv.jpg?v=2",
+  },
+  {
+    id: "14",
+    title: "Novyra",
+    category: "Beverage",
+    image: "/projects/novyra.jpg",
+  },
+  {
+    id: "13",
+    title: "RedState",
+    category: "Real Estate",
+    image: "/projects/real-estate.jpg?v=2",
+  },
+  {
+    id: "12",
+    title: "Evergreen Clean",
+    category: "Home Cleaning",
+    image: "/projects/cleaning-service.jpg?v=2",
+  },
+  {
     id: "1",
     title: "Elijah",
     category: "Portfolio",
@@ -68,6 +110,18 @@ const projects: Project[] = [
     category: "Fashion & Sneakers",
     image: "/projects/project-9.jpg",
   },
+  {
+    id: "10",
+    title: "Forge Fitness",
+    category: "Health & Fitness",
+    image: "/projects/health-fitness.jpg",
+  },
+  {
+    id: "11",
+    title: "Lustre Detail",
+    category: "Auto Detailing",
+    image: "/projects/auto-detailing.jpg",
+  },
 ];
 
 function ProjectCard({ project }: { project: Project }) {
@@ -89,7 +143,6 @@ function ProjectCard({ project }: { project: Project }) {
                 src={project.image}
                 alt={project.title}
                 fill
-                quality={95}
                 className="object-cover object-top transition-all duration-500"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 onError={() => setImageError(true)}

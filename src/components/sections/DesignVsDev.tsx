@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { BeforeAfter } from "@/components/ui";
+import { beforeAfterAssets } from "@/data/beforeAfter";
 
 const designPoints = [
   "Visual Mockups in Figma/Adobe XD",
@@ -67,8 +69,40 @@ export function DesignVsDev() {
           </h2>
           <p className="mx-auto max-w-2xl text-base text-zinc-400 md:text-lg">
             Many people confuse website design with full development. Let&apos;s
-            clarify the key differences.
+            clarify the key differences. Orbixian shows the same page as a
+            wireframe and as a live website.
           </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mx-auto mb-12 max-w-5xl"
+        >
+          {beforeAfterAssets.designVsDev.comparisonSrc ? (
+            <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={beforeAfterAssets.designVsDev.comparisonSrc}
+                alt="Orbixian wireframe beside the live website"
+                className="h-auto w-full object-cover"
+              />
+              <div className="flex items-center justify-between gap-4 border-t border-zinc-800 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-400 sm:px-6">
+                <span>{beforeAfterAssets.designVsDev.beforeLabel}</span>
+                <span className="text-yellow-400">Website development</span>
+                <span>{beforeAfterAssets.designVsDev.afterLabel}</span>
+              </div>
+            </div>
+          ) : (
+            <BeforeAfter
+              beforeLabel={beforeAfterAssets.designVsDev.beforeLabel}
+              afterLabel={beforeAfterAssets.designVsDev.afterLabel}
+              beforeSrc={beforeAfterAssets.designVsDev.beforeSrc}
+              afterSrc={beforeAfterAssets.designVsDev.afterSrc}
+            />
+          )}
         </motion.div>
 
         {/* Comparison Cards */}

@@ -13,3 +13,6 @@ export { Stats } from "./Stats";
 export { TrustedBy } from "./TrustedBy";
 export { CaseStudies } from "./CaseStudies";
 export { QuoteCalculator } from "./QuoteCalculator";
+export { Team } from "./Team";
+export { WhyUs } from "./WhyUs";
+export { FinalCta } from "./FinalCta";

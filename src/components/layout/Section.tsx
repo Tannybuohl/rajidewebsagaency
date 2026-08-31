@@ -16,7 +16,7 @@ export function Section({
   containerSize = "xl",
 }: SectionProps) {
   return (
-    <section id={id} className={cn("py-16 md:py-24", className)}>
+    <section id={id} className={cn("py-20 md:py-28 lg:py-36", className)}>
       <Container size={containerSize}>{children}</Container>
     </section>
   );

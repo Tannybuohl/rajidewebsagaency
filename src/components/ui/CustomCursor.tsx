@@ -197,7 +197,7 @@ export function CustomCursor() {
         }}
       >
         <motion.div
-          className="h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-yellow-400/50"
+          className="h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime"
           animate={{
             scale: cursorState.isHovering ? 1 : 0,
             opacity: cursorState.isHovering ? 1 : 0,

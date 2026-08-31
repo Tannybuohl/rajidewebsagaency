@@ -3,70 +3,49 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CalButton } from "@/components/ui";
+import { CAL_LINK } from "@/lib/site";
 
-interface NavItem {
-  label: string;
-  href: string;
-}
-
-const navItems: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
+const navItems = [
   { label: "Work", href: "#work" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Studio", href: "#studio" },
+  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("/");
+  const [activeSection, setActiveSection] = useState("");
 
-  // Handle scroll detection for sticky effect
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Detect active section based on scroll position
   useEffect(() => {
     const handleSectionDetection = () => {
-      const sections = navItems
-        .filter((item) => item.href.startsWith("#"))
-        .map((item) => item.href.substring(1));
-
-      const scrollPosition = window.scrollY + 100;
-
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
+      const ids = navItems.map((item) => item.href.slice(1));
+      const scrollPosition = window.scrollY + 120;
+      for (const id of [...ids].reverse()) {
+        const element = document.getElementById(id);
         if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(`#${section}`);
+          setActiveSection(`#${id}`);
           return;
         }
       }
-      setActiveSection("/");
+      setActiveSection("");
     };
 
-    window.addEventListener("scroll", handleSectionDetection);
+    window.addEventListener("scroll", handleSectionDetection, { passive: true });
     return () => window.removeEventListener("scroll", handleSectionDetection);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
@@ -74,190 +53,105 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
-    if (href.startsWith("#")) {
-      const element = document.getElementById(href.substring(1));
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    const element = document.getElementById(href.slice(1));
+    element?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+      <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
           isScrolled
-            ? "bg-black/90 backdrop-blur-md shadow-lg shadow-black/10"
-            : "bg-black/70 backdrop-blur-sm"
+            ? "border-b border-line/80 bg-studio/80 backdrop-blur-md"
+            : "bg-transparent"
         )}
       >
-        <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="relative z-10 flex items-center gap-2 transition-transform hover:scale-105"
-          >
+        <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 pt-[env(safe-area-inset-top)] sm:h-20 sm:px-8 lg:px-16">
+          <Link href="/" className="relative z-10 flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
               src="/logo.png"
-              alt="Raji Dewebs"
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain"
+              alt=""
+              width={32}
+              height={32}
+              className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
             />
-            <span className="text-xl font-bold text-white">Raji Dewebs</span>
+            <span className="truncate font-display text-[13px] font-semibold tracking-[0.12em] text-ink uppercase sm:text-sm sm:tracking-[0.14em]">
+              Raji Dewebs
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={(e) => {
-                    if (item.href.startsWith("#")) {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }
+                    e.preventDefault();
+                    handleNavClick(item.href);
                   }}
                   className={cn(
-                    "group relative px-4 py-2 text-sm font-medium transition-colors",
+                    "font-display text-sm font-medium tracking-wide transition-colors",
                     activeSection === item.href
-                      ? "text-yellow-400"
-                      : "text-gray-300 hover:text-white"
+                      ? "text-ink"
+                      : "text-mute hover:text-ink"
                   )}
                 >
                   {item.label}
-                  {/* Underline indicator */}
-                  <span
-                    className={cn(
-                      "absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 bg-yellow-400 transition-all duration-300",
-                      activeSection === item.href
-                        ? "w-4/5"
-                        : "w-0 group-hover:w-4/5"
-                    )}
-                  />
                 </Link>
               </li>
             ))}
           </ul>
 
-          {/* CTA Button (Desktop) */}
           <div className="hidden lg:block">
-            <CalButton calLink="taiwo-uuuogw/15-min-meeting-or-discovery-call" variant="navbar">
-              Book a Call
+            <CalButton calLink={CAL_LINK} variant="navbar">
+              Start a Project ↗
             </CalButton>
           </div>
 
-          {/* Hamburger Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="relative z-10 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="relative z-10 -mr-1 flex h-11 shrink-0 items-center px-1 font-mono text-[11px] tracking-[0.18em] text-ink uppercase lg:hidden"
             aria-label={isOpen ? "Close menu" : "Open menu"}
           >
-            <motion.span
-              animate={{
-                rotate: isOpen ? 45 : 0,
-                y: isOpen ? 6 : 0,
-              }}
-              transition={{ duration: 0.2 }}
-              className="h-0.5 w-6 bg-white"
-            />
-            <motion.span
-              animate={{
-                opacity: isOpen ? 0 : 1,
-                scaleX: isOpen ? 0 : 1,
-              }}
-              transition={{ duration: 0.2 }}
-              className="h-0.5 w-6 bg-white"
-            />
-            <motion.span
-              animate={{
-                rotate: isOpen ? -45 : 0,
-                y: isOpen ? -6 : 0,
-              }}
-              transition={{ duration: 0.2 }}
-              className="h-0.5 w-6 bg-white"
-            />
+            {isOpen ? "Close" : "Menu"}
           </button>
         </nav>
-      </motion.header>
+      </header>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-lg lg:hidden"
+            className="fixed inset-0 z-40 bg-studio lg:hidden"
           >
-            <motion.nav
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-              className="flex h-full flex-col items-center justify-center"
-            >
-              <ul className="flex flex-col items-center gap-6">
-                {navItems.map((item, index) => (
-                  <motion.li
-                    key={item.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 20 }}
-                    transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={(e) => {
-                        if (item.href.startsWith("#")) {
-                          e.preventDefault();
-                        }
-                        handleNavClick(item.href);
-                      }}
-                      className={cn(
-                        "group relative text-2xl font-medium transition-colors",
-                        activeSection === item.href
-                          ? "text-yellow-400"
-                          : "text-white hover:text-yellow-400"
-                      )}
+            <nav className="flex h-full flex-col justify-between px-5 pt-28 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-8">
+              <ul className="space-y-5 sm:space-y-6">
+                {navItems.map((item, i) => (
+                  <li key={item.href}>
+                    <button
+                      onClick={() => handleNavClick(item.href)}
+                      className="flex min-h-12 w-full items-baseline gap-4 text-left"
                     >
-                      {item.label}
-                      <span
-                        className={cn(
-                          "absolute -bottom-1 left-1/2 h-0.5 -translate-x-1/2 bg-yellow-400 transition-all duration-300",
-                          activeSection === item.href
-                            ? "w-full"
-                            : "w-0 group-hover:w-full"
-                        )}
-                      />
-                    </Link>
-                  </motion.li>
+                      <span className="font-mono text-[11px] text-mute">
+                        0{i + 1}
+                      </span>
+                      <span className="font-display text-4xl font-semibold text-ink sm:text-5xl">
+                        {item.label}
+                      </span>
+                    </button>
+                  </li>
                 ))}
               </ul>
-
-              {/* Mobile CTA */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3, delay: 0.4 }}
-                className="mt-10"
-              >
-                <CalButton calLink="taiwo-uuuogw/15-min-meeting-or-discovery-call" variant="primary">
-                  Book a Call
-                </CalButton>
-              </motion.div>
-            </motion.nav>
+              <CalButton calLink={CAL_LINK} variant="primary" className="w-full">
+                Start a Project ↗
+              </CalButton>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
 }
-

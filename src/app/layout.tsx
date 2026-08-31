@@ -1,19 +1,48 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { CustomCursor } from "@/components/ui";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Raji Dewebs | Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: "Raji Dewebs — Web Design & Development Studio",
   description:
-    "Welcome to the portfolio of Raji Dewebs. Crafting beautiful digital experiences with clean code and thoughtful design.",
-  keywords: ["portfolio", "developer", "web development", "Raji Dewebs"],
+    "Raji Dewebs is a multidisciplinary digital studio. We design and build distinctive websites, digital products, and brand experiences for ambitious businesses.",
+  keywords: [
+    "Raji Dewebs",
+    "web design studio",
+    "web development",
+    "UI/UX",
+    "Next.js",
+    "Lagos",
+  ],
   authors: [{ name: "Raji Dewebs" }],
   icons: {
     icon: "/favicon.png",
@@ -21,11 +50,15 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Raji Dewebs | Portfolio",
+    title: "Raji Dewebs — Web Design & Development Studio",
     description:
-      "Welcome to the portfolio of Raji Dewebs. Crafting beautiful digital experiences.",
+      "We design and build high-performing digital experiences for businesses, startups, creators, and ambitious brands.",
     type: "website",
+    url: SITE_URL,
     images: ["/logo.png"],
+  },
+  alternates: {
+    canonical: SITE_URL,
   },
 };
 
@@ -36,22 +69,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('theme');
-                const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                const resolvedTheme = theme || systemTheme;
-                document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
-              } catch (e) {}
-            `,
-          }}
-        />
-      </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
-        <CustomCursor />
+      <body
+        className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable} overflow-x-hidden bg-studio font-body text-ink antialiased`}
+      >
         {children}
       </body>
     </html>
