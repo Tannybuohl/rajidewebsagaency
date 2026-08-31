@@ -63,7 +63,7 @@ export function Process() {
       className="border-t border-line bg-studio py-16 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-16">
-        <SectionIndex index="04" label="Process" />
+        <SectionIndex index="05" label="Process" />
         <h2 className="font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:text-6xl sm:leading-[0.95] md:text-8xl">
           From idea to launch.
         </h2>

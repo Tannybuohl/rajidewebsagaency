@@ -4,6 +4,7 @@ import {
   TrustedBy,
   CaseStudies,
   Services,
+  WhyUs,
   Team,
   Process,
   Pricing,
@@ -18,11 +19,12 @@ export default function Home() {
     <>
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <TrustedBy />
         <CaseStudies />
         <Services />
+        <WhyUs />
         <Team />
         <Process />
         <Pricing />

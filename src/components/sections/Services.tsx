@@ -98,7 +98,7 @@ export function Services() {
 
           <div className="lg:hidden">
             <div className="overflow-hidden border border-line">
-              <PanningShot src={current.image} alt="" />
+              <PanningShot src={current.image} alt={current.title} />
             </div>
             <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-mute uppercase">
               {current.number} / {current.title}
@@ -116,7 +116,7 @@ export function Services() {
                   transition={{ duration: 0.35 }}
                 >
                   <div className="overflow-hidden border border-line">
-                    <PanningShot src={current.image} alt="" />
+                    <PanningShot src={current.image} alt={current.title} />
                   </div>
                   <figcaption className="mt-6">
                     <p className="font-mono text-[11px] tracking-[0.18em] text-mute uppercase">

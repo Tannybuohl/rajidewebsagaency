@@ -47,7 +47,7 @@ export function CalButton({
       data-cal-link={calLink}
       data-cal-config='{"layout":"month_view"}'
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 font-display transition-colors duration-300",
+        "inline-flex cursor-pointer items-center justify-center gap-2 font-display transition-colors duration-300 focus:outline-none focus-visible:outline",
         variantStyles[variant],
         className
       )}

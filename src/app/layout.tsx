@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, STUDIO_EMAIL } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#F4F3EF",
 };
 
 const spaceGrotesk = Space_Grotesk({
@@ -30,36 +31,82 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const title = "Raji Dewebs — Web Design & Development Studio";
+const description =
+  "Raji Dewebs designs and builds distinctive websites, digital products, and brand experiences for ambitious businesses.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Raji Dewebs — Web Design & Development Studio",
-  description:
-    "Raji Dewebs is a multidisciplinary digital studio. We design and build distinctive websites, digital products, and brand experiences for ambitious businesses.",
+  title: {
+    default: title,
+    template: "%s · Raji Dewebs",
+  },
+  description,
   keywords: [
     "Raji Dewebs",
     "web design studio",
     "web development",
-    "UI/UX",
-    "Next.js",
-    "Lagos",
+    "UI/UX design",
+    "Next.js studio",
+    "Lagos web design",
   ],
-  authors: [{ name: "Raji Dewebs" }],
+  authors: [{ name: "Raji Dewebs", url: SITE_URL }],
+  creator: "Raji Dewebs",
+  publisher: "Raji Dewebs",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Raji Dewebs — Web Design & Development Studio",
-    description:
-      "We design and build high-performing digital experiences for businesses, startups, creators, and ambitious brands.",
+    title,
+    description,
     type: "website",
+    locale: "en_US",
     url: SITE_URL,
-    images: ["/logo.png"],
+    siteName: "Raji Dewebs",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    creator: "@rajidewebs",
   },
   alternates: {
     canonical: SITE_URL,
   },
+  category: "design",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Raji Dewebs",
+  url: SITE_URL,
+  email: STUDIO_EMAIL,
+  telephone: "+2348131245877",
+  image: `${SITE_URL}/opengraph-image`,
+  description,
+  founder: {
+    "@type": "Person",
+    name: "Taiwo Raji",
+    jobTitle: "Founder / Creative Director",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lagos",
+    addressCountry: "NG",
+  },
+  areaServed: "Worldwide",
+  sameAs: [
+    "https://x.com/rajidewebs",
+    "https://www.instagram.com/raji.dewebs",
+    "https://www.linkedin.com/in/raji-dewebs-605897432",
+  ],
 };
 
 export default function RootLayout({
@@ -72,6 +119,16 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable} overflow-x-hidden bg-studio font-body text-ink antialiased`}
       >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-black focus:px-4 focus:py-3 focus:font-display focus:text-xs focus:tracking-[0.08em] focus:text-white focus:uppercase"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>

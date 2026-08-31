@@ -46,7 +46,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase transition-colors duration-300 focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase transition-colors duration-300 focus:outline-none focus-visible:outline disabled:pointer-events-none disabled:opacity-50",
           variant !== "secondary" && "rounded-[3px]",
           variantStyles[variant],
           sizeStyles[size],

@@ -3,19 +3,22 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { CalButton } from "@/components/ui";
 import { CAL_LINK } from "@/lib/site";
 
 const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Studio", href: "#studio" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Studio", href: "/#studio" },
+  { label: "Process", href: "/#process" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -27,8 +30,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!onHome) return;
     const handleSectionDetection = () => {
-      const ids = navItems.map((item) => item.href.slice(1));
+      const ids = navItems.map((item) => item.href.replace("/#", ""));
       const scrollPosition = window.scrollY + 120;
       for (const id of [...ids].reverse()) {
         const element = document.getElementById(id);
@@ -42,7 +46,7 @@ export function Navbar() {
 
     window.addEventListener("scroll", handleSectionDetection, { passive: true });
     return () => window.removeEventListener("scroll", handleSectionDetection);
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "unset";
@@ -53,7 +57,8 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
-    const element = document.getElementById(href.slice(1));
+    if (!onHome) return;
+    const element = document.getElementById(href.replace("/#", ""));
     element?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -87,12 +92,13 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   onClick={(e) => {
+                    if (!onHome) return;
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
                   className={cn(
                     "font-display text-sm font-medium tracking-wide transition-colors",
-                    activeSection === item.href
+                    activeSection === item.href.replace("/", "")
                       ? "text-ink"
                       : "text-mute hover:text-ink"
                   )}
@@ -131,8 +137,16 @@ export function Navbar() {
               <ul className="space-y-5 sm:space-y-6">
                 {navItems.map((item, i) => (
                   <li key={item.href}>
-                    <button
-                      onClick={() => handleNavClick(item.href)}
+                    <Link
+                      href={item.href}
+                      onClick={(e) => {
+                        if (!onHome) {
+                          setIsOpen(false);
+                          return;
+                        }
+                        e.preventDefault();
+                        handleNavClick(item.href);
+                      }}
                       className="flex min-h-12 w-full items-baseline gap-4 text-left"
                     >
                       <span className="font-mono text-[11px] text-mute">
@@ -141,7 +155,7 @@ export function Navbar() {
                       <span className="font-display text-4xl font-semibold text-ink sm:text-5xl">
                         {item.label}
                       </span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>

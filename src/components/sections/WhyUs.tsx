@@ -1,60 +1,71 @@
 "use client";
 
+import { motion } from "framer-motion";
+import { SectionIndex } from "@/components/ui";
+
 const reasons = [
   {
     number: "01",
-    title: "Strategy before pixels",
-    text: "Understand the problem before designing the solution.",
+    title: "One roof",
+    text: "Design and development stay in the same room. No handoff gap between Figma and a live Next.js site.",
   },
   {
     number: "02",
-    title: "Design meets development",
-    text: "Design and development work together instead of operating in silos.",
+    title: "Strategy first",
+    text: "We understand the problem, the audience, and the next step — then we move pixels.",
   },
   {
     number: "03",
-    title: "Built for real users",
-    text: "Interfaces focus on usability, clarity and conversion.",
+    title: "Named work",
+    text: "The builds on this site are real. We don't pad the list with filler or invented metrics.",
   },
   {
     number: "04",
-    title: "No unnecessary complexity",
-    text: "Focus on what makes the product better.",
-  },
-  {
-    number: "05",
     title: "Built to grow",
-    text: "Websites should be foundations for growth.",
+    text: "A site should be a foundation — clear enough to convert, solid enough to extend.",
   },
 ];
 
 export function WhyUs() {
   return (
-    <section className="border-t border-line bg-studio py-20 md:py-28 lg:py-36">
+    <section
+      id="why"
+      className="border-t border-line bg-studio py-16 md:py-24 lg:py-28"
+    >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-        <h2 className="max-w-4xl font-display text-5xl leading-[0.95] font-semibold tracking-[-0.03em] text-ink sm:text-6xl md:text-8xl">
-          Why businesses
-          <br />
-          choose us.
-        </h2>
-        <div className="mt-16 divide-y divide-line border-y border-line">
-          {reasons.map((reason) => (
-            <div
+        <SectionIndex index="03" label="Why" />
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 className="max-w-xl font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl">
+            Why Raji Dewebs
+          </h2>
+          <p className="max-w-sm text-[15px] leading-relaxed text-mute md:text-base">
+            A four-person studio. We design, build, and ship — then stay on for
+            what comes next.
+          </p>
+        </div>
+
+        <ul className="mt-10 grid border-t border-line sm:mt-12 md:grid-cols-2 xl:grid-cols-4">
+          {reasons.map((reason, i) => (
+            <motion.li
               key={reason.number}
-              className="group grid gap-3 py-8 md:grid-cols-[100px_1fr] md:items-baseline md:gap-10 xl:grid-cols-[120px_1.1fr_1fr]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
+              className="group border-b border-line py-7 md:border-r md:px-6 md:py-8 md:first:pl-0 xl:border-b-0 xl:last:border-r-0 xl:last:pr-0"
             >
-              <p className="font-display text-5xl leading-none text-ink/15 transition-colors group-hover:text-lime md:text-6xl">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-mute transition-colors duration-300 group-hover:text-ink">
                 {reason.number}
               </p>
-              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">
+              <h3 className="mt-3 font-display text-xl font-semibold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-ink md:text-2xl">
                 {reason.title}
               </h3>
-              <p className="text-sm leading-relaxed text-mute md:text-base lg:pt-2">
+              <p className="mt-3 text-sm leading-relaxed text-mute">
                 {reason.text}
               </p>
-            </div>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

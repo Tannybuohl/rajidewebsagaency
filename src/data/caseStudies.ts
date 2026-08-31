@@ -1,5 +1,6 @@
 export type CaseStudy = {
   id: string;
+  slug: string;
   title: string;
   category: string;
   industry: string;
@@ -33,6 +34,7 @@ export const heroFrames = [
 export const caseStudies: CaseStudy[] = [
   {
     id: "16",
+    slug: "selfish-trader",
     title: "Selfish Trader",
     category: "Web Development",
     industry: "Trading / Community",
@@ -69,6 +71,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "17",
+    slug: "medicare",
     title: "Medicare+",
     category: "Web Design",
     industry: "Healthcare",
@@ -94,6 +97,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "15",
+    slug: "htlpv",
     title: "Htlpv",
     category: "UI/UX Design",
     industry: "Travel / Hospitality",
@@ -116,6 +120,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "18",
+    slug: "mark",
     title: "Mark",
     category: "UI/UX Design",
     industry: "Food / CPG",
@@ -138,6 +143,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "19",
+    slug: "yogabnv",
     title: "Yogabnv",
     category: "UI/UX Design",
     industry: "Wellness / Fitness",
@@ -160,6 +166,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "14",
+    slug: "novyra",
     title: "Novyra",
     category: "UI/UX Design",
     industry: "CPG / Beverage",
@@ -185,6 +192,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "13",
+    slug: "redstate",
     title: "RedState",
     category: "UI/UX Design",
     industry: "Real Estate",
@@ -210,6 +218,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "12",
+    slug: "evergreen-clean",
     title: "Evergreen Clean",
     category: "UI/UX Design",
     industry: "Home Services",
@@ -235,6 +244,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "1",
+    slug: "ecommerce-platform",
     title: "E-Commerce Platform",
     category: "Web Development",
     industry: "Retail",
@@ -260,6 +270,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "2",
+    slug: "saas-dashboard",
     title: "SaaS Dashboard",
     category: "Web Development",
     industry: "SaaS / Analytics",
@@ -285,6 +296,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "3",
+    slug: "fintech-application",
     title: "Fintech Application",
     category: "Web Development",
     industry: "Finance",
@@ -310,6 +322,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "4",
+    slug: "event-booking-app",
     title: "Event Booking App",
     category: "App Development",
     industry: "Events",
@@ -333,6 +346,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "5",
+    slug: "real-estate-app",
     title: "Real Estate App",
     category: "App Development",
     industry: "Real Estate",
@@ -356,6 +370,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "6",
+    slug: "grocery-app",
     title: "Grocery App",
     category: "App Development",
     industry: "Grocery / Delivery",
@@ -379,6 +394,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "7",
+    slug: "furniture-store",
     title: "Furniture Store",
     category: "UI/UX Design",
     industry: "Furniture",
@@ -401,6 +417,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "8",
+    slug: "furniture-app-ui",
     title: "Furniture App UI",
     category: "UI/UX Design",
     industry: "Furniture",
@@ -424,6 +441,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "9",
+    slug: "podcast-player-ui",
     title: "Podcast Player UI",
     category: "UI/UX Design",
     industry: "Audio / Media",
@@ -450,3 +468,20 @@ export const caseStudies: CaseStudy[] = [
 export const selectedWork = SELECTED_WORK_IDS.map(
   (id) => caseStudies.find((study) => study.id === id)
 ).filter((study): study is CaseStudy => Boolean(study));
+
+export function getStudyBySlug(slug: string) {
+  return selectedWork.find((study) => study.slug === slug);
+}
+
+export function getAdjacentWork(slug: string) {
+  const index = selectedWork.findIndex((study) => study.slug === slug);
+  if (index < 0) return { prev: undefined, next: undefined };
+  return {
+    prev: selectedWork[index === 0 ? selectedWork.length - 1 : index - 1],
+    next: selectedWork[index === selectedWork.length - 1 ? 0 : index + 1],
+  };
+}
+
+export function assetPath(src: string) {
+  return src.split("?")[0];
+}

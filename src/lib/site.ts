@@ -1,5 +1,6 @@
 export const CAL_LINK = "taiwo-uuuogw/15-min-meeting-or-discovery-call";
-export const SITE_URL = "https://rajidewebs.netlify.app";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://rajidewebs.netlify.app";
 export const STUDIO_EMAIL = "rajidewebsr@gmail.com";
 export const STUDIO_PHONE = "+234 813 124 5877";
 export const WHATSAPP_URL = "https://wa.me/2348131245877";

@@ -5,11 +5,11 @@ import { SocialIcons } from "@/components/ui";
 import { STUDIO_EMAIL } from "@/lib/site";
 
 const navLinks = [
-  { name: "Work", href: "#work" },
-  { name: "Services", href: "#services" },
-  { name: "Studio", href: "#studio" },
-  { name: "Process", href: "#process" },
-  { name: "Contact", href: "#contact" },
+  { name: "Work", href: "/#work" },
+  { name: "Services", href: "/#services" },
+  { name: "Studio", href: "/#studio" },
+  { name: "Process", href: "/#process" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export function Footer() {
