@@ -2,6 +2,7 @@
 
 const brands = [
   "Selfish Trader",
+  "Foxygenerators",
   "Medicare+",
   "Htlpv",
   "Mark",

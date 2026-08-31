@@ -22,7 +22,17 @@ export type CaseStudy = {
   format?: "web" | "app";
 };
 
-export const SELECTED_WORK_IDS = ["16", "17", "15", "18", "19", "14", "13", "12"] as const;
+export const SELECTED_WORK_IDS = [
+  "16",
+  "20",
+  "17",
+  "15",
+  "18",
+  "19",
+  "14",
+  "13",
+  "12",
+] as const;
 
 export const heroFrames = [
   { src: "/projects/project-1.jpg", label: "E-COMMERCE / 01" },
@@ -68,6 +78,33 @@ export const caseStudies: CaseStudy[] = [
     duration: "6 weeks",
     year: "2026",
     liveUrl: "https://selfishtrader.com",
+  },
+  {
+    id: "20",
+    slug: "foxygenerators",
+    title: "Foxy Generators",
+    category: "Web Development",
+    industry: "AI / Creative Tools",
+    services: ["Web Design", "Development"],
+    description:
+      "AI image, video, and audio studio — tools, gallery, and a path from first visit to Launch App.",
+    fullDescription:
+      "We designed and built Foxygenerators.com. The site takes a visitor from the hero through the tool set, a three-step generate flow, the gallery, and Launch App.",
+    challenge:
+      "Most AI tool sites dump a waitlist and a feature list. Creators could not see the tools, start a generate, or get into the app from one page.",
+    solution:
+      "We shipped a dark, gradient-accent product site: hero with a clear Launch App path, tool cards, describe-generate-export steps, and a gallery.",
+    image: "/projects/frames/foxy-01.jpg",
+    scan: "/projects/foxygenerators.jpg?v=3",
+    sections: [
+      "/projects/frames/foxy-01.jpg",
+      "/projects/frames/foxy-02.jpg",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    clientName: "Foxy Generators",
+    duration: "4 weeks",
+    year: "2026",
+    liveUrl: "https://foxygenerators.com",
   },
   {
     id: "17",

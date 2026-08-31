@@ -55,7 +55,7 @@ export function Services() {
       className="border-t border-line bg-studio py-16 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-        <SectionIndex index="02" label="Services" />
+        <SectionIndex index="03" label="Services" />
         <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-6xl md:text-8xl">
           What We Do
         </h2>

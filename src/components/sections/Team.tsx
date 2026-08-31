@@ -12,7 +12,7 @@ export function Team() {
       className="border-t border-line bg-studio py-16 md:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-        <SectionIndex index="04" label="Studio" />
+        <SectionIndex index="05" label="Studio" />
         <h2 className="max-w-4xl font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:text-6xl sm:leading-[0.95] md:text-8xl">
           The people behind the pixels.
         </h2>

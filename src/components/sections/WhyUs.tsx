@@ -33,7 +33,7 @@ export function WhyUs() {
       className="border-t border-line bg-studio py-16 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-        <SectionIndex index="03" label="Why" />
+        <SectionIndex index="04" label="Why" />
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-xl font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl">
             Why Raji Dewebs

@@ -39,7 +39,7 @@ export function Contact() {
           transition={{ duration: 0.5 }}
         >
           <p className="font-mono text-[11px] tracking-[0.22em] text-mute uppercase">
-            06 / Contact
+            07 / Contact
           </p>
           <h2 className="mt-4 font-display text-4xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink md:text-7xl md:leading-[0.95]">
             Tell us what you&apos;re building.

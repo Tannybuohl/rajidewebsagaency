@@ -3,6 +3,7 @@ import {
   Hero,
   TrustedBy,
   CaseStudies,
+  Testimonials,
   Services,
   WhyUs,
   Team,
@@ -23,6 +24,7 @@ export default function Home() {
         <Hero />
         <TrustedBy />
         <CaseStudies />
+        <Testimonials />
         <Services />
         <WhyUs />
         <Team />
