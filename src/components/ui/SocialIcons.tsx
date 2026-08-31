@@ -35,21 +35,15 @@ export function SocialIcons({ className = "" }: { className?: string }) {
 
         return (
           <li key={item.name}>
-            {item.href ? (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.name}
-                className="text-ink transition-colors hover:text-mute"
-              >
-                {mark}
-              </a>
-            ) : (
-              <span aria-label={item.name} className="text-ink/40">
-                {mark}
-              </span>
-            )}
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.name}
+              className="text-ink transition-colors hover:text-mute"
+            >
+              {mark}
+            </a>
           </li>
         );
       })}
