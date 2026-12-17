@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
 import { SITE_URL, STUDIO_EMAIL } from "@/lib/site";
 import "./globals.css";
@@ -129,6 +130,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-NRDCX3J94P" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NRDCX3J94P');`}</Script>
         {children}
       </body>
     </html>
